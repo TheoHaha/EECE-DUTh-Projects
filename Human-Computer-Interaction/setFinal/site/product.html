@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <title>Sample Stores</title>
+    <link rel="icon" href="resources/logo.png">
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+
+    <!-- Font Awesome CSS -->
+    <link rel="stylesheet" href="resources/fontawesome-free-5.13.0-web/css/all.css">
+
+    <!-- Bootstrap & JQuery JS -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"></script>
+
+    <!-- My CSS -->
+    <link rel="stylesheet" href="css/clickables.css">
+
+    <!-- My JS -->
+    <script src="javascript/checkout.js"></script>
+</head>
+
+<body>
+    <!-- Clickable logo -->
+    <div id="logo" class="container-fluid ml-0" onclick="location.href='homepage.html';">
+        <img src="resources/logo.png" height="110" style="padding: 15px 0px 15px 0px">
+        <span class="display-4" style="vertical-align: middle;">Sample Stores</span>
+    </div>
+
+    <!-- Navbar -->
+    <nav class='navbar navbar-expand-lg navbar-light shadow-sm' style="background-color: #F8F8F8;">
+        <button class='navbar-toggler' type='button' data-toggle='collapse' data-target='#navbarSupportedContent' aria-controls='navbarSupportedContent' aria-expanded='false' aria-label='Toggle navigation'> <span class='navbar-toggler-icon'></span> </button>
+        <div class='collapse navbar-collapse' id='navbarSupportedContent'>
+            <ul class='navbar-nav mr-auto'>
+                <li class='nav-item'>
+                    <a class='nav-link' href='homepage.html'>Home</a>
+                </li>
+                <li class='nav-item active dropdown' style="background-color: #E7E7E7;">
+                    <a class='nav-link dropdown-toggle' href='#' id='navbarProductDropdown' role='button' data-toggle='dropdown' aria-haspopup='true' aria-expanded='false'> Products <span class='sr-only'>(current)</span></a>
+                    <div class='dropdown-menu' aria-labelledby='navbarProductDropdown'>
+                        <a class='dropdown-item' href='product.html'>Product 1</a>
+                        <a class='dropdown-item' href='#'>Product 2</a>
+                        <a class='dropdown-item' href='#'>Product 3</a>
+                        <a class='dropdown-item' href='#'>Product 4</a>
+                    </div>
+                </li>
+                <li class='nav-item'>
+                    <a class='nav-link' href='contact.html'> Contact </a>
+                </li>
+            </ul>
+            <div class='btn-group my-2 my-lg-0'>
+                <button class='btn my-2 my-sm-0' type='submit'><i class="fas fa-search"></i></button>
+                <input class='form-control mr-sm-2' type='search' placeholder='Search' aria-label='Search'>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Breadcrumbs -->
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="homepage.html">Home</a></li>
+            <li class="breadcrumb-item"><a href="#">Products</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Product 1</li>
+        </ol>
+    </nav>
+
+    <!-- The content of the page -->
+    <div class="container-fluid mb-3">
+        <div class="row">
+            <!-- Main product page -->
+            <div class="col-9 pr-0">
+                <div class="border-right pr-4">
+                    <div class="mb-2">
+                        <h4 class="d-inline align-middle">Product 1 </h4>
+                        <span class="badge badge-primary">best seller!</span>
+                        <span class="badge badge-success">discount</span>
+                        <span class="badge" style="background-color: #BA208C; color:white">expert approved</span>
+                    </div>
+                    <div class="row">
+                        <div class="col-3">
+                            <img src="resources/banana.jpg" alt="Product 1" class="img-thumbnail">
+                            <div style="margin-top: 1em;">
+                                <div class="row">
+                                    <div class="col-6">
+                                        <span style="font-size: 1.5em;">0.99 €</span> <small style="color:#999999;"><s>99.99 €</s></small>
+                                    </div>
+                                    <div class="col-6">
+                                        <input type="number" class="form-control p-0 float-right" id="quantityCtrl" style="width: 35px!important; display: initial;" min="1" value="1">
+                                        <span class="float-right pr-2 pt-2">Quantity:</span>
+                                    </div>
+                                </div>
+                                <div style="margin-top: 0.5em;">
+                                    <span style="color:#33CC00">In stock</span> - delivery in 1-3 work days
+                                </div>
+                                <button type="button" class="btn btn-success btn-block" style="margin-top: 0.5em;" onclick="addToCart();">Buy</button>
+                            </div>
+                        </div>
+                        <div class="col-9">
+                            <h5>This is Product 1.</h5>
+                            <p>It does various things such as lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi sed urna maximus, eleifend turpis quis, eleifend turpis. Mauris a tristique libero. Mauris id mauris dictum, mollis metus eu, pellentesque
+                                libero. Aenean pulvinar elit tortor, vel bibendum ex eleifend vitae.
+                            </p>
+                            <h6>Features:</h6>
+                            <ul>
+                                <li>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</li>
+                                <li>Cras rutrum mauris sodales turpis accumsan, non bibendum ex posuere.</li>
+                                <li>Fusce non eros mattis, dictum turpis in, mollis diam.</li>
+                            </ul>
+                            <h6>More features:</h6>
+                            <ul>
+                                <li>Praesent non est id ipsum dignissim elementum sit amet et massa.</li>
+                                <li>Nullam aliquet purus nec pharetra pellentesque.</li>
+                                <li>Vestibulum in nisi nec nunc bibendum bibendum.</li>
+                                <li>Proin id ligula sollicitudin, facilisis mi ut, eleifend libero.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Related products -->
+            <div class="col-3">
+                <h4>More products</h4>
+                <div class="suggested-products border rounded p-2 mb-3">
+                    <div class="row">
+                        <div class="col-4 m-auto">
+                            <img src="resources/apple.jpg" alt="Product 2" class="img-thumbnail">
+                        </div>
+                        <div class="col-8 pl-1 m-auto">
+                            <h6 class="mb-1">Product 2</h6>
+                            <p class="mb-1">0.99 €</p>
+                            <button class="btn btn-primary btn-sm" onclick="window.location='#';">Add to cart <i class="fas fa-shopping-cart"></i></button>
+                            <button class="btn btn-secondary btn-sm" onclick="window.location='#';">More...</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="suggested-products border rounded p-2 mb-3">
+                    <div class="row">
+                        <div class="col-4 m-auto">
+                            <img src="resources/peach.jpg" alt="Product 3" class="img-thumbnail">
+                        </div>
+                        <div class="col-8 pl-1 m-auto">
+                            <h6 class="mb-1">Product 3</h6>
+                            <p class="mb-1">9.99 € <small style="color:#999999;"><s>19.99 €</s></small></p>
+                            <button class="btn btn-primary btn-sm" onclick="window.location='#';">Add to cart <i class="fas fa-shopping-cart"></i></button>
+                            <button class="btn btn-secondary btn-sm" onclick="window.location='#';">More...</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="suggested-products border rounded p-2 mb-3">
+                    <div class="row">
+                        <div class="col-4 m-auto">
+                            <img src="resources/pear.jpg" alt="Product 4" class="img-thumbnail">
+                        </div>
+                        <div class="col-8 pl-1 m-auto">
+                            <h6 class="mb-1">Product 4</h6>
+                            <p class="mb-1">4.49 € <small style="color:#999999;"><s>9.99 €</s></small><br></p>
+                            <button class="btn btn-primary btn-sm" onclick="window.location='#';">Add to cart <i class="fas fa-shopping-cart"></i></button>
+                            <button class="btn btn-secondary btn-sm" onclick="window.location='#';">More...</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success modal -->
+    <div class="modal fade" tabindex="-1" role="dialog" id="buyModal">
+        <div class="modal-dialog modal-dialog-centered has-success">
+            <div class="modal-content">
+                <div class="modal-body" style="text-align: center;">
+                    <h5 class="modal-title">Product added to cart!</h5>
+                    <p id="numofProducts">There are \that many\ products in your cart</p>
+                    <button type="button" class="btn btn-sm btn-success" onclick="window.location='checkout.html'+'?cart='+cart;">Proceed to checkout <i class="fas fa-shopping-cart"></i></button>
+                    <button type="button" class="btn btn-sm btn-info" data-dismiss="modal">Continue shopping</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="jumbotron jumbotron-fluid m-0" style="background-color: #F8F8F8;"></div>
+</body>
+
+</html>

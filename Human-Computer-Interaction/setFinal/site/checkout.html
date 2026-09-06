@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <title>Sample Stores</title>
+    <link rel="icon" href="resources/logo.png">
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+
+    <!-- Font Awesome CSS -->
+    <link rel="stylesheet" href="resources/fontawesome-free-5.13.0-web/css/all.css">
+
+    <!-- Bootstrap & JQuery JS -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"></script>
+
+    <!-- My CSS -->
+    <link rel="stylesheet" href="css/clickables.css">
+
+    <!-- My JS -->
+    <script src="javascript/formValidation.js"></script>
+    <script src="javascript/checkout.js"></script>
+</head>
+
+<body>
+    <!-- Clickable logo -->
+    <div id="logo" class="container-fluid ml-0" onclick="location.href='homepage.html';">
+        <img src="resources/logo.png" height="110" style="padding: 15px 0px 15px 0px">
+        <span class="display-4" style="vertical-align: middle;">Sample Stores</span>
+    </div>
+
+    <!-- Navbar -->
+    <nav class='navbar navbar-expand-lg navbar-light shadow-sm' style="background-color: #F8F8F8;">
+        <button class='navbar-toggler' type='button' data-toggle='collapse' data-target='#navbarSupportedContent' aria-controls='navbarSupportedContent' aria-expanded='false' aria-label='Toggle navigation'> <span class='navbar-toggler-icon'></span> </button>
+        <div class='collapse navbar-collapse' id='navbarSupportedContent'>
+            <ul class='navbar-nav mr-auto'>
+                <li class='nav-item'>
+                    <a class='nav-link' href='homepage.html'>Home <span class='sr-only'>(current)</span></a>
+                </li>
+                <li class='nav-item active dropdown' style="background-color: #E7E7E7;">
+                    <a class='nav-link dropdown-toggle' href='#' id='navbarProductDropdown' role='button' data-toggle='dropdown' aria-haspopup='true' aria-expanded='false'> Products </a>
+                    <div class='dropdown-menu' aria-labelledby='navbarProductDropdown'>
+                        <a class='dropdown-item' href='product.html'>Product 1</a>
+                        <a class='dropdown-item' href='#'>Product 2</a>
+                        <a class='dropdown-item' href='#'>Product 3</a>
+                        <a class='dropdown-item' href='#'>Product 4</a>
+                    </div>
+                </li>
+                <li class='nav-item'>
+                    <a class='nav-link' href='contact.html'> Contact </a>
+                </li>
+            </ul>
+            <div class='btn-group my-2 my-lg-0'>
+                <button class='btn my-2 my-sm-0' type='submit'><i class="fas fa-search"></i></button>
+                <input class='form-control mr-sm-2' type='search' placeholder='Search' aria-label='Search'>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Breadcrumbs -->
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="homepage.html">Home</a></li>
+            <li class="breadcrumb-item"><a href="#">Products</a></li>
+            <li class="breadcrumb-item"><a href="product.html">Product 1</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Checkout</li>
+        </ol>
+    </nav>
+
+    <div class="container-fluid">
+        <!-- The shopping cart -->
+        <div>
+            <h4>Shopping cart</h4>
+            <div class="border rounded p-2 mb-3">
+                <div class="row">
+                    <div class="col-1 m-auto">
+                        <img src="resources/banana.jpg" alt="Product 1" class="img-thumbnail">
+                    </div>
+                    <div class="col-11 pl-1 m-auto">
+                        <div class="row">
+                            <div class="col-9">
+                                <h6 class="mb-1">Product 1</h6>
+                                <span class="pr-2 pt-2">Quantity:</span>
+                                <input type="number" class="form-control p-0" id="quantityCheckoutCtrl" style="width: 35px!important; display: initial;" min="1" value="1">
+                            </div>
+                            <div class="col-3">
+                                <h6 class="mb-1 float-right">Price</h6><br>
+                                <p class="mb-1 float-right" id="quantityLabel">1 X 0.99 €</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mb-3">
+                <span style="color:#33CC00">All products in stock</span> - delivery in 1-3 work days<br>
+                <b style="font-size: 1.25rem;" class="align-middle">Total price: </b><span style="font-size: 1.75rem;" class="align-middle" id="totalPrice">0.99 €</span>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Client info -->
+            <div class="col-5">
+                <h4 style="display: inline;">Client info </h4>
+                <small> Fields marked with an asterisk (<strong style="color: orange;">*</strong>) are required.</small><br>
+                <form class="needs-validation mt-2" id="checkoutForm" novalidate>
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="form-group">
+                                <label for="fNameInput">First name <strong style="color: orange;">*</strong>:</label>
+                                <input type="text" class="form-control" id="fNameInput" required>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-group">
+                                <label for="lNameInput">Last name <strong style="color: orange;">*</strong>:</label>
+                                <input type="text" class="form-control" id="lNameInput" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="emailInput">Email address <strong style="color: orange;">*</strong>:</label>
+                        <input type="email" class="form-control" id="emailInput" aria-describedby="emailHelp" required>
+                        <small id="emailHelp" class="form-text text-muted">We'll never share your email address with anyone else.</small>
+                        <div class="invalid-feedback">
+                            Please enter a valid email address.
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="addressInput">Address <strong style="color: orange;">*</strong>:</label>
+                        <input type="text" class="form-control" id="addressInput" required>
+                    </div>
+                    <div class="row">
+                        <div class="col-8">
+                            <div class="form-group">
+                                <label for="cityInput">City <strong style="color: orange;">*</strong>:</label>
+                                <input type="text" class="form-control" id="cityInput" required>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="form-group">
+                                <label for="zipInput">ZIP Code <strong style="color: orange;">*</strong>:</label>
+                                <input type="text" class="form-control" id="zipInput" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="regionSelect">Region <strong style="color: orange;">*</strong>:</label>
+                        <select class="custom-select form-control" id="regionSelect" required>
+                            <option value="" selected>Choose a region...</option>
+                            <option value="Attica">Attica</option>
+                            <option value="Central Greece">Central Greece</option>
+                            <option value="Central Macedonia">Central Macedonia</option>
+                            <option value="Crete">Crete</option>
+                            <option value="Eastern Macedonia and Thrace">Eastern Macedonia and Thrace</option>
+                            <option value="Epirus">Epirus</option>
+                            <option value="Ionian Islands">Ionian Islands</option>
+                            <option value="North Aegean">North Aegean</option>
+                            <option value="Peloponnese">Peloponnese</option>
+                            <option value="South Aegean">South Aegean</option>
+                            <option value="Thessaly">Thessaly</option>
+                            <option value="Western Greece">Western Greece</option>
+                            <option value="Western Macedonia">Western Macedonia</option>
+                            <option value="Greece">Other...</option>
+                        </select>
+                        <div class="invalid-feedback">
+                            Please select a region.
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="phoneInput">Phone number <strong style="color: orange;">*</strong>:</label>
+                        <input type="text" class="form-control" id="phoneInput" aria-describedby="emailHelp" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phoneInput2">Phone number 2 :</label>
+                        <input type="text" class="form-control" id="phoneInput2" style="border:1px solid #ced4da; background-image: none;">
+                    </div>
+                    <div class="form-check mt-3">
+                        <input class="form-check-input" type="checkbox" value="" id="termsCheck" required>
+                        <label class="form-check-label" for="termsCheck">
+                            <strong style="color: orange;">*</strong> I agree with the <a href="javascript:alert('This leads to the terms and conditions!')">terms and conditions</a>.
+                        </label>
+                    </div>
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" value="" id="newsCheck">
+                        <label class="form-check-label" for="newsCheck" id="newsCheckLabel" style="color:#212529">
+                            Subscribe to our newsletter. <small>(Optional)</small>
+                        </label>
+                    </div>
+                    <button type="button" class="btn btn-success px-5 btn-block btn-lg mb-3" id="checkoutBtn" onclick="">Checkout</button>
+                </form>
+            </div>
+            <!-- Options -->
+            <div class="col-6 ml-3">
+                <!-- Delivery options -->
+                <div class="mb-4" id="deliveryOpts">
+                    <h4>Delivery options</h4>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="deliveryRadio" id="courierRadio" value="courier">
+                        <label class="form-check-label" for="courierRadio">
+                            Courier (+ 5.60 €)
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="deliveryRadio" id="postRadio" value="postOffice">
+                        <label class="form-check-label" for="postRadio">
+                            Post office (+ 2.40 €)
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="deliveryRadio" id="storeRadio" value="store" checked>
+                        <label class="form-check-label" for="storeRadio">
+                            Pick up from our store
+                        </label>
+                    </div>
+                </div>
+                <!-- Payment options -->
+                <div class="mb-4" id="paymentOpts">
+                    <h4>Payment options</h4>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="paymentRadio" id="payOnDeliveryRadio" value="payOnDelivery">
+                        <label class="form-check-label" for="payOnDeliveryRadio">
+                            Pay on delivery (+ 0.50 €)
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="paymentRadio" id="creditRadio" value="credit">
+                        <label class="form-check-label" for="creditRadio">
+                            Credit/Debit Card <i class="fab fa-cc-mastercard"></i> <i class="fab fa-cc-visa"></i> <i class="fab fa-cc-amex"></i>
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="paymentRadio" id="paypalRadio" value="paypal">
+                        <label class="form-check-label" for="paypalRadio">
+                            Paypal <i class="fab fa-cc-paypal"></i>
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="paymentRadio" id="bankRadio" value="bank">
+                        <label class="form-check-label" for="bankRadio">
+                            Bank deposit
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="paymentRadio" id="bitcoinRadio" value="bitcoin" checked>
+                        <label class="form-check-label" for="bitcoinRadio">
+                            Bitcoin <i class="fab fa-bitcoin"></i>
+                        </label>
+                    </div>
+                </div>
+                <!-- Invoicing -->
+                <div class="mb-4">
+                    <h4>Invoicing</h4>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="invoicingRadio" id="receiptRadio" value="receipt">
+                        <label class="form-check-label" for="receiptRadio">
+                            Receipt
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="invoicingRadio" id="invoiceRadio" value="invoice" checked>
+                        <label class="form-check-label" for="invoiceRadio">
+                            Invoice
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success modal -->
+    <div class="modal fade" tabindex="-1" role="dialog" id="checkoutModal" data-backdrop="static" data-keyboard="false">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-body" style="text-align: center;">
+                    <h5 class="modal-title">Success!</h5><br>
+                    <h6 id="totalPrice">Your total is 0.99 €</h6>
+                    <p>Thank you for your purchase! Your order has been registered and will be delivered at the following address:</p>
+                    <h6 id="deliveryAddress">HHH</h6>
+                    <p>You will be notified of your order's progress via email.</p>
+                    <button type="button" class="btn btn-sm btn-primary" onclick="window.location='homepage.html';"><i class="fas fa-arrow-left"></i> Back to homepage</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="jumbotron jumbotron-fluid m-0" style="background-color: #F8F8F8;"></div>
+</body>
+
+</html>

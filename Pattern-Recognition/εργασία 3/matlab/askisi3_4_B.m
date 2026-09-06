@@ -1,0 +1,49 @@
+% Θεόδωρος Μιχαηλίδης 57798
+clc; clear;
+
+% define the problem's values
+p = 1/3;
+mu1 = [0 0 0];
+mu2 = [1 2 2];
+mu3 = [3 3 4];
+sigma = [.8 .2 .1 ; .2 .8 .2 ; .1 .2 .8];
+
+% set up the arguments
+mu = [mu1' mu2' mu3'];
+S(:,:,1) = sigma; S(:,:,2) = sigma; S(:,:,3) = sigma;
+P = [p p p]';
+
+% utilise the generate_gauss_classes function from Book-Software-CC
+[x1, y1] = generate_gauss_classes(mu, S, P, 1000);   % test set
+
+% convert the set into cell array of 1-by-3 samples
+x1_c = num2cell(x1,1);
+x1_c = cellfun(@(A) transpose(A),x1_c, 'UniformOutput', false);
+
+% apply the decision surface function on all samples for each class
+g1_vals = cellfun(@(x0) double(decisionSurface(x0, mu1, sigma, p)), x1_c, 'UniformOutput', false);
+g2_vals = cellfun(@(x0) double(decisionSurface(x0, mu2, sigma, p)), x1_c, 'UniformOutput', false);
+g3_vals = cellfun(@(x0) double(decisionSurface(x0, mu3, sigma, p)), x1_c, 'UniformOutput', false);
+
+% convert cell arrays of results into numerical arrays
+g1_vals = cell2mat(g1_vals);
+g2_vals = cell2mat(g2_vals);
+g3_vals = cell2mat(g3_vals);
+
+% classify each test sample based on the max g value
+% y_est will contain 1 for class1, 2 for class2, 3 for class3
+y_est = zeros(1,size(x1,2));
+for i=1:size(x1,2)
+    decision = max([g1_vals(i) g2_vals(i) g3_vals(i)]);
+    if (decision == g1_vals(i))
+        y_est(i) = 1;
+    elseif (decision == g2_vals(i))
+        y_est(i) = 2;
+    else
+        y_est(i) = 3;
+    end
+end
+
+% utilise the compute_error function from Book-Software-CC
+err = compute_error(y1, y_est);
+disp("Classifier error: "+err);

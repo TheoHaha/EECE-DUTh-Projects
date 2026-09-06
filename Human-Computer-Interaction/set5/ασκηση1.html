@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+    <title>Είσοδος με modal</title>
+    <script>
+        $(document).ready(function() {
+            $("#closeBtn").click(function() {
+                fName = $("#firstName").val();
+                lName = $("#lastName").val();
+
+                if (fName != "" && lName != "") {
+                    result = "Καλώς ήρθες " + fName + " " + lName;
+                    $("#result").text("Είσοδος επιτυχής!");
+                    $("#resultDiv").append("<h4>" + result + "</h4>");
+
+                    $("#firstNameGroup").removeClass("has-error");
+                    $("#lastNameGroup").removeClass("has-error");
+
+                    $("#myModal").modal("hide");
+                } else {
+                    $("#break").show();
+                    if (fName == "") {
+                        $("#firstNameGroup").addClass("has-error");
+                        $("#fNameError").show();
+                    }
+                    if (lName == "") {
+                        $("#lastNameGroup").addClass("has-error");
+                        $("#lNameError").show();
+                    }
+                    setTimeout(function() {
+                        alert("Συμπληρώστε όλα τα απαιτούμενα πεδία.");
+                    }, 10);
+                }
+            });
+
+            $("#firstName").click(function() {
+                $("#firstNameGroup").removeClass("has-error");
+                $("#fNameError").slideUp("fast");
+                if ($("#lNameError").is(":hidden")) {
+                    $("#break").slideUp("fast");
+                }
+            });
+
+            $("#lastName").click(function() {
+                $("#lastNameGroup").removeClass("has-error");
+                $("#lNameError").slideUp("fast");
+                if ($("#fNameError").is(":hidden")) {
+                    $("#break").slideUp("fast");
+                }
+            });
+
+            $("#resetBtn").click(function() {
+                resetForm();
+            });
+        });
+
+        function resetForm() {
+            $("#firstName").val("");
+            $("#lastName").val("");
+
+            $("#firstNameGroup").removeClass("has-error");
+            $("#lastNameGroup").removeClass("has-error");
+
+            $("#fNameError").hide();
+            $("#lNameError").hide();
+            $("#break").hide();
+        }
+    </script>
+</head>
+
+<body>
+    <div class="container">
+        <h2><b>Παράδειγμα με bootstrap/jQuery/modal</b></h2><br>
+        <div id="resultDiv">
+            <h4 id="result">Παρακαλώ κάντε είσοδο...</h4>
+        </div>
+        <!-- Trigger the modal with a button -->
+        <button type="button" id="myBtn" class="btn btn-info btn-lg" data-toggle="modal" data-target="#myModal">Είσοδος</button>
+        <!-- Modal -->
+        <div class="modal fade" id="myModal" role="dialog">
+            <div class="modal-dialog">
+                <!-- Modal content-->
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title">Είσοδος</h4>
+                    </div>
+                    <div class="modal-body">
+                        <form>
+                            <div id="firstNameGroup" class="input-group">
+                                <span class="input-group-addon"><i class="glyphicon glyphicon-user"></i></span>
+                                <input id="firstName" type="text" class="form-control" name="msg" placeholder="Δώστε το όνομά σας...">
+                            </div>
+                            <div id="lastNameGroup" class="input-group">
+                                <span class="input-group-addon"><i class="glyphicon glyphicon-user"></i></span>
+                                <input id="lastName" type="text" class="form-control" name="msg" placeholder="Δώστε το επώνυμό σας...">
+                            </div>
+                        </form>
+                        <br id="break" hidden>
+                        <div id="fNameError" class="alert alert-danger" hidden>
+                            <strong>Αποτυχία!</strong> Εισάγετε ένα έγκυρο όνομα.
+                        </div>
+                        <div id="lNameError" class="alert alert-danger" hidden>
+                            <strong>Αποτυχία!</strong> Εισάγετε ένα έγκυρο επώνυμο.
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" id="resetBtn">Reset</button>
+                        <button type="button" class="btn btn-default" id="closeBtn">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

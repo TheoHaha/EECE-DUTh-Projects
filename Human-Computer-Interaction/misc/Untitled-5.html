@@ -1,0 +1,39 @@
+<!DOCTYPE HTML>
+<html>
+
+<head>
+    <meta charset="utf8">
+    <title>Ένας Τίτλος</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            $('#btn1').click(function() {
+                aName = $("#name").val();
+                anAge = $("#age").val();
+
+                if (aName.length > 3) {
+                    $("#div1").append("<br>Λέγομαι " + aName + "<br>και είμαι " + anAge + " ετών.");
+                    $('#div1').css("background-color", "green");
+                } else {
+                    $('#div1').css("background-color", "red");
+                    $("#div1").append("<br>Error: Please enter a name longer than 3 characters");
+                }
+            });
+        });
+    </script>
+</head>
+
+<body>
+    <h1>This is an example</h1>
+    <form>
+        Το όνομά σας:
+        <input type="text" name="my_name" id="name"><br><br> Η ηλικία σας:
+        <input type="number" name="my_age" id="age"><br><br>
+    </form>
+    <button id="btn1">Πατήστε εδώ</button>
+    <div id="div1" style="border:1px #000 solid; background-color: yellow; padding: 20px; margin-top: 10px;">
+        Hello
+    </div>
+</body>
+
+</html>

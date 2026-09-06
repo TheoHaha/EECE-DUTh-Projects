@@ -1,0 +1,19 @@
+% Θεόδωρος Μιχαηλίδης 57798
+function [training_set, testing_set] = split_into_sets(data, training_perc, testing_perc, seed)
+    if exist('seed','var')
+        rng(seed);
+    end
+    % get number of samples
+    n = size(data,1);
+    
+    % split 1:n according to the given percentages
+    tr_index = 1:(n * training_perc);
+    test_index = (size(tr_index,2)+1):(n*testing_perc+size(tr_index,2));
+    
+    % get a random sequence of numbers from 1 to n
+    rand_index = randperm(n);
+    
+    % index the random sequence according to the split 1:n parts
+    training_set = data(rand_index(tr_index), :);
+    testing_set = data(rand_index(test_index), :);
+end

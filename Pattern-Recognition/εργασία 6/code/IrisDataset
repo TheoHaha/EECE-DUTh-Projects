@@ -1,0 +1,48 @@
+from __future__ import print_function, division
+import os
+import torch
+import pandas as pd
+from skimage import io, transform
+import numpy as np
+import matplotlib.pyplot as plt
+from torch.utils.data import Dataset, DataLoader
+from torchvision import transforms, utils
+
+# Ignore warnings
+import warnings
+warnings.filterwarnings("ignore")
+
+plt.ion()   # interactive mode
+
+class IrisDataset(Dataset):
+    def __init__(self, csv_file, transform=None):
+        self.header_names = ["sepalLength", "sepalWidth", "petalLength", "petalWidth", "class"]
+        df = pd.read_csv(csv_file, header=None, names=self.header_names)
+        self.data = df[self.header_names[0:4]]
+        self.labels = df[self.header_names[4]]
+        self.transform = transform
+
+    def __len__(self):
+        return len(self.data)
+
+    def __getitem__(self, index):
+        if torch.is_tensor(index):
+            index = index.tolist()
+        
+        sample = {self.header_names[0]: self.data.loc[index][0],
+                  self.header_names[1]: self.data.loc[index][1],
+                  self.header_names[2]: self.data.loc[index][2],
+                  self.header_names[3]: self.data.loc[index][3],
+                  self.header_names[4]: self.labels.loc[index]}
+
+        if self.transform:
+            sample = self.transform(sample)
+
+        return sample
+
+iris_dataset = IrisDataset(csv_file="iris.data")
+fig = plt.figure()
+
+for i in range(len(iris_dataset)):
+    sample = iris_dataset[i]
+    print(i, sample)

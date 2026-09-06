@@ -1,0 +1,47 @@
+[System]
+Name='eba2'
+Type='mamdani'
+Version=2.0
+NumInputs=2
+NumOutputs=1
+NumRules=9
+AndMethod='min'
+OrMethod='max'
+ImpMethod='min'
+AggMethod='max'
+DefuzzMethod='centroid'
+
+[Input1]
+Name='speed'
+Range=[0 30]
+NumMFs=3
+MF1='very_slow':'gaussmf',[6.37 0]
+MF2='slow':'gaussmf',[6.37 15]
+MF3='fast':'gaussmf',[6.37 30]
+
+[Input2]
+Name='obstacle'
+Range=[0 10]
+NumMFs=3
+MF1='very_close':'gaussmf',[2.123 0]
+MF2='close':'gaussmf',[2.123 5]
+MF3='far':'gaussmf',[2.123 10]
+
+[Output1]
+Name='brake'
+Range=[0 1]
+NumMFs=3
+MF1='soft':'trimf',[-0.5 0 0.5]
+MF2='medium':'trimf',[0 0.5 1]
+MF3='hard':'trimf',[0.5 1 1.5]
+
+[Rules]
+1 1, 2 (1) : 1
+1 2, 1 (1) : 1
+1 3, 1 (1) : 1
+2 1, 3 (1) : 1
+2 2, 2 (1) : 1
+2 3, 1 (1) : 1
+3 1, 3 (1) : 1
+3 2, 3 (1) : 1
+3 3, 2 (1) : 1

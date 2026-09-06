@@ -1,0 +1,29 @@
+.card {
+    cursor: pointer;
+    transition-duration: 0.15s;
+}
+
+.suggested-products {
+    transition-duration: 0.2s;
+}
+
+.suggested-products:hover {
+    border-color: #007bff!important;
+}
+
+.card:hover {
+    box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .15)!important;
+}
+
+.card:active {
+    transform: translateY(0.5rem);
+}
+
+#logo {
+    width: 450px;
+    cursor: pointer;
+}
+
+#logo:active {
+    transform: translateY(0.1rem);
+}

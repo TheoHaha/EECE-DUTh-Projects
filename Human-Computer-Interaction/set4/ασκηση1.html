@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+
+<head>
+    <meta charset="utf8">
+    <title>Άσκηση 1</title>
+    <style>
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1;
+            padding-top: 150px;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.4);
+        }
+        
+        .modal-content {
+            background-color: #fefefe;
+            margin: auto;
+            padding: 20px;
+            border: 1px solid #888;
+            border-radius: 20px;
+            width: 60%;
+        }
+        
+        #progress {
+            width: 100%;
+            background-color: #ddd;
+        }
+        
+        #bar {
+            width: 1%;
+            height: 30px;
+            background-color: #4CAF50;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Συνδυασμός Modals με Progress Bar</h2>
+    <button onclick="myFunc()">Προβολή Μηνύματος</button>
+    <div class="modal" id="myModal">
+        <div class="modal-content">
+            <p>I'm a pop up of the modal variety! Look at me! <br>I have a progress bar too! ^^</p>
+            <p>When the progress bar reaches 100%, I'll close automatically.</p>
+            <div id="progress">
+                <div id="bar"></div>
+            </div>
+            <p id="percent">Loading: 0%</p>
+        </div>
+    </div>
+    <script>
+        var modal = document.getElementById("myModal");
+        var i = 0;
+
+        function myFunc() {
+            modal.style.display = "block";
+            if (i == 0) {
+                i = 1;
+                var elem = document.getElementById("bar");
+                var perc = document.getElementById("percent");
+                var width = 0;
+                var id = setInterval(frame, 5);
+
+                function frame() {
+                    if (width >= 100) {
+                        clearInterval(id);
+                        i = 0;
+                        modal.style.display = "none";
+                        width = 0;
+                        elem.style.width = "0%";
+                        perc.innerHTML = "Loading: 0%";
+                    } else {
+                        width += .1;
+                        elem.style.width = width + "%";
+                        perc.innerHTML = "Loading: " + Math.round(width) + "%";
+                    }
+                }
+            }
+        }
+    </script>
+</body>

@@ -1,0 +1,24 @@
+<html>
+<head>
+<meta charset=”utf8”>
+<title>Εργαστήριο 1 - Άσκηση 2</title>
+</head>
+
+<body>
+
+<p id="par1"></p>
+
+<script>
+var givenJSON = '{"name":"George","city":"Xanthi","cars":[ "Subaru", "Volkswagen", "Nissan","Mazda","Fiat","Ford","BMW"]}';
+var obj = JSON.parse(givenJSON);
+
+document.getElementById("par1").innerHTML = "Ο " + obj.name + " διαμένει στην " + obj.city + " και έχει στην κατοχή του τα εξής αυτοκίνητα:<br>"
+
+for(i=0;i<obj.cars.length;i++) {
+	document.getElementById("par1").innerHTML += obj.cars[i] + "<br>";
+}
+</script>
+
+</body>
+
+</html>

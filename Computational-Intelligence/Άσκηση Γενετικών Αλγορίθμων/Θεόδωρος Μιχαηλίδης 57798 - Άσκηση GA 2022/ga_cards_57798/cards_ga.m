@@ -1,0 +1,43 @@
+function results = cards_ga(enablePlot)
+% run the GA once
+
+% this ensures that we can run this file without specifying the enablePlot
+% argument
+% plots are enabled by default but the user can choose to disable them for
+% running the GA multiple times (see cards_ga_run.m)
+if ~exist('enablePlot', 'var')
+    enablePlot = true;
+end
+
+% we will always have 15 cards
+n=15;
+
+% if plots are enabled, set them
+plotFcns = {};
+if enablePlot
+    plotFcns = {@cards_plot_text, @cards_plot};
+end
+
+% GA options
+options = gaoptimset('PopulationType', 'custom', ...
+                     'PopInitRange', [1;n]); 
+options = gaoptimset(options,'CreationFcn',@cards_create_permutations, ... 
+                             'CrossoverFcn',@cards_crossover_permutation, ... 
+                             'MutationFcn',@cards_mutate_permutation, ... 
+                             'PlotFcn', plotFcns, ... 
+                             'Generations',750,'PopulationSize',200, ... 
+                             'StallGenLimit',500,'Vectorized','on', ...
+                             'FitnessLimit',0); % if we get score 0 it means that we've found a perfect solution, therefore stop the algorithm there
+numberOfVariables = n;
+
+[x,fval,reason,output] = ga(@cards_fitness,numberOfVariables,options);
+[x1,x2,x3,~] = cards_calculate_fitness(x{1});
+
+% store the results in a struct and return it
+results = struct('Generations',output.generations, ...
+                 'Message',output.message, ...
+                 'BestPermutation',x, ...
+                 'Sum1to5',x1, ...
+                 'Sum6to10',x2, ...
+                 'Prod11to15',x3, ...
+                 'Score',fval);

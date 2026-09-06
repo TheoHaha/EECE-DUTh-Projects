@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+
+<head>
+    <meta charset="utf8">
+    <title>Άσκηση 1 BONUS</title>
+    <style>
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1;
+            padding-top: 150px;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.4);
+        }
+        
+        .modal-content {
+            background-color: #fefefe;
+            margin: auto;
+            padding: 20px;
+            border: 1px solid #888;
+            border-radius: 20px;
+            width: 60%;
+        }
+        
+        #progress {
+            width: 100%;
+            background-color: #ddd;
+        }
+        
+        #bar {
+            width: 1%;
+            height: 30px;
+            background-color: #4CAF50;
+            vertical-align: middle;
+        }
+        
+        #closeBtn {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Συνδυασμός Modals με Progress Bar</h2>
+    <button onclick="myFunc()">Προβολή Μηνύματος</button><br><br>
+    <input type="checkbox" id="partyMode"> Party mode</input>
+    <div class="modal" id="myModal">
+        <div class="modal-content">
+            <p>I'm a pop up of the modal variety! Look at me! <br>I have a progress bar too! ^^</p>
+            <p>When the progress bar reaches 100%, a button will appear and you will be able to close me.</p>
+            <div id="progress">
+                <div id="bar"></div>
+            </div>
+            <p id="percent">Loading: 0%</p>
+            <button id="closeBtn">Close</button>
+        </div>
+    </div>
+    <script>
+        var modal = document.getElementById("myModal");
+        var closeBtn = document.getElementById("closeBtn");
+        var elem = document.getElementById("bar");
+        var perc = document.getElementById("percent");
+        var i = 0;
+
+        function myFunc() {
+            modal.style.display = "block";
+            closeBtn.style.display = "none";
+            if (i == 0) {
+                i = 1;
+
+                var party = document.getElementById("partyMode");
+                var col = 122;
+                var sat = 39;
+
+                var width = 0;
+                var id = setInterval(frame, 5);
+
+                function frame() {
+                    if (width >= 100) {
+                        clearInterval(id);
+                        i = 0;
+                        closeBtn.style.display = "block";
+                        perc.innerHTML = "Loading: 100%<br><br>You may now close me.";
+                    } else {
+                        width += .1;
+                        elem.style.width = width + "%";
+                        perc.innerHTML = "Loading: " + Math.round(width) + "%";
+                        if (party.checked == true) {
+                            col += 3;
+                            if (sat != 100) {
+                                sat++;
+                            }
+                            elem.style.backgroundColor = "hsl(" + col + ", " + sat + "%, 49%)";
+                        }
+                    }
+                }
+
+                closeBtn.onclick = function() {
+                    myReset();
+                };
+
+                window.onclick = function(event) {
+                    if (event.target == modal && width >= 100) {
+                        myReset();
+                    }
+                };
+
+                function myReset() {
+                    clearInterval(id);
+                    i = 0;
+                    modal.style.display = "none";
+                    width = 0;
+                    elem.style.width = "0%";
+                    perc.innerHTML = "Loading: 0%";
+                    elem.style.backgroundColor = "#4CAF50";
+                }
+            }
+        }
+    </script>
+</body>

@@ -1,0 +1,35 @@
+[System]
+Name='Untitled'
+Type='mamdani'
+Version=2.0
+NumInputs=2
+NumOutputs=1
+NumRules=0
+AndMethod='min'
+OrMethod='max'
+ImpMethod='min'
+AggMethod='max'
+DefuzzMethod='centroid'
+
+[Input1]
+Name='speed'
+Range=[0 60]
+NumMFs=2
+MF1='slow':'trimf',[0 2.5 32.5]
+MF2='fast':'trapmf',[30 40 70 70]
+
+[Input2]
+Name='distFromObstacle'
+Range=[0 30]
+NumMFs=2
+MF1='near':'trimf',[0 1.5 11.5]
+MF2='far':'trimf',[10 30 30]
+
+[Output1]
+Name='brake'
+Range=[0 1]
+NumMFs=2
+MF1='slowDown':'trimf',[0 0.15 0.55]
+MF2='stop':'trimf',[0.5 1 2]
+
+[Rules]

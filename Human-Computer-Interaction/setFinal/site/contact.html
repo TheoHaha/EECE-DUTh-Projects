@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <title>Sample Stores</title>
+    <link rel="icon" href="resources/logo.png">
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+
+    <!-- Font Awesome CSS -->
+    <link rel="stylesheet" href="resources/fontawesome-free-5.13.0-web/css/all.css">
+
+    <!-- Bootstrap & JQuery JS -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"></script>
+
+    <!-- My CSS -->
+    <link rel="stylesheet" href="css/clickables.css">
+
+    <!-- My JS -->
+    <script src="javascript/formValidation.js"></script>
+</head>
+
+<body>
+    <!-- Clickable logo -->
+    <div id="logo" class="container-fluid ml-0" onclick="location.href='homepage.html';">
+        <img src="resources/logo.png" height="110" style="padding: 15px 0px 15px 0px">
+        <span class="display-4" style="vertical-align: middle;">Sample Stores</span>
+    </div>
+
+    <!-- Navbar -->
+    <nav class='navbar navbar-expand-lg navbar-light shadow-sm' style="background-color: #F8F8F8;">
+        <button class='navbar-toggler' type='button' data-toggle='collapse' data-target='#navbarSupportedContent' aria-controls='navbarSupportedContent' aria-expanded='false' aria-label='Toggle navigation'> <span class='navbar-toggler-icon'></span> </button>
+        <div class='collapse navbar-collapse' id='navbarSupportedContent'>
+            <ul class='navbar-nav mr-auto'>
+                <li class='nav-item'>
+                    <a class='nav-link' href='homepage.html'>Home</a>
+                </li>
+                <li class='nav-item dropdown'>
+                    <a class='nav-link dropdown-toggle' href='#' id='navbarProductDropdown' role='button' data-toggle='dropdown' aria-haspopup='true' aria-expanded='false'> Products </a>
+                    <div class='dropdown-menu' aria-labelledby='navbarProductDropdown'>
+                        <a class='dropdown-item' href='product.html'>Product 1</a>
+                        <a class='dropdown-item' href='#'>Product 2</a>
+                        <a class='dropdown-item' href='#'>Product 3</a>
+                        <a class='dropdown-item' href='#'>Product 4</a>
+                    </div>
+                </li>
+                <li class='nav-item active' style="background-color: #E7E7E7;">
+                    <a class='nav-link' href='contact.html'>Contact <span class='sr-only'>(current)</span></a>
+                </li>
+            </ul>
+            <div class='btn-group my-2 my-lg-0'>
+                <button class='btn my-2 my-sm-0' type='submit'><i class="fas fa-search"></i></button>
+                <input class='form-control mr-sm-2' type='search' placeholder='Search' aria-label='Search'>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Breadcrumbs -->
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="homepage.html">Home</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Contact</li>
+        </ol>
+    </nav>
+
+    <!-- The content of the page -->
+    <div class="container-fluid mb-3">
+        <div class="row">
+            <!-- Contact information -->
+            <div class="col-4">
+                <div class="border-right pr-4">
+                    <h4>Contact information:</h4>
+                    <p>Sample Stores INC.<br> N. Nowhere 69, Xanthi, Greece <br> 23000-57798 <br> info@samplestores.com
+                    </p>
+                    <img src="resources/store.jpg" alt="Image of the store" class="img-thumbnail">
+                </div>
+            </div>
+            <!-- Contact form -->
+            <div class="col-8">
+                <h4 id="header">Contact form:</h4>
+                <!-- Alert that warns user to fill in required fields -->
+                <div class="alert alert-danger fade show required-alert w-auto" role="alert">
+                    Please fill in all required fields.
+                    <button type="button" class="close" onclick="$('.required-alert').fadeOut();" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <form class="mt-3 needs-validation" id="contactForm" novalidate>
+                    <div class="form-group row">
+                        <div class="col-4">
+                            <div class="form-group">
+                                <label for="fNameInput">First name <strong style="color: orange;">*</strong>:</label>
+                                <input type="text" class="form-control" id="fNameInput" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="lNameInput">Last name <strong style="color: orange;">*</strong>:</label>
+                                <input type="text" class="form-control" id="lNameInput" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phoneInput">Phone number <strong style="color: orange;">*</strong>:</label>
+                                <input type="text" class="form-control" id="phoneInput" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="emailInput">Email address <strong style="color: orange;">*</strong>:</label>
+                                <input type="email" class="form-control" id="emailInput" aria-describedby="emailHelp" required>
+                                <small id="emailHelp" class="form-text text-muted">We'll never share your email address with anyone else.</small>
+                                <div class="invalid-feedback">
+                                    Please enter a valid email address.
+                                </div>
+                            </div>
+                            <div class="form-group subjectSelect">
+                                <label for="subjectSelect">Subject <strong style="color: orange;">*</strong>:</label>
+                                <select class="custom-select form-control" required>
+                                    <option value="">Choose a subject...</option>
+                                    <option value="1">Subject 1</option>
+                                    <option value="2">Subject 2</option>
+                                    <option value="3">Subject 3</option>
+                                    <option value="4">Other...</option>
+                                </select>
+                                <div class="invalid-feedback">
+                                    Please select a subject.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-8">
+                            <div class="form-group">
+                                <label for="msgTextArea">Message <strong style="color: orange;">*</strong>:</label>
+                                <textarea class="form-control" id="msgTextArea" rows="3" required></textarea>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="" id="termsCheck" required>
+                                <label class="form-check-label" for="termsCheck">
+                                    <strong style="color: orange;">*</strong> I agree with the <a href="javascript:alert('This leads to the terms and conditions!')">terms and conditions</a>.
+                                </label>
+                            </div>
+                            <div class="form-check mt-1">
+                                <input class="form-check-input" type="checkbox" value="" id="newsCheck">
+                                <label class="form-check-label" for="newsCheck" id="newsCheckLabel" style="color:#212529">
+                                    Subscribe to our newsletter. <small>(Optional)</small>
+                                </label>
+                            </div>
+                            <button type="button" class="btn btn-primary px-5 my-3" onclick="validateForm('contactForm','contactModal');">Send</button><br>
+                            <small>* Fields marked with an asterisk (<strong style="color: orange;">*</strong>) are required.</small>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success modal -->
+    <div class="modal fade" tabindex="-1" role="dialog" id="contactModal">
+        <div class="modal-dialog modal-dialog-centered has-success">
+            <div class="modal-content">
+                <div class="modal-body" style="text-align: center;">
+                    <h5 class="modal-title">Success!</h5>
+                    <p>Thank you for your feedback! We have received your message and will respond as soon as possible.</p>
+                    <button type="button" class="btn btn-sm btn-primary" onclick="window.location='homepage.html';"><i class="fas fa-arrow-left"></i> Back to homepage</button>
+                    <button type="button" class="btn btn-sm btn-secondary" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="jumbotron jumbotron-fluid m-0" style="background-color: #F8F8F8;"></div>
+</body>
+
+</html>

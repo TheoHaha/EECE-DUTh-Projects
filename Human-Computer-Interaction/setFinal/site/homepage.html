@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <title>Sample Stores</title>
+    <link rel="icon" href="resources/logo.png">
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+
+    <!-- Font Awesome CSS -->
+    <link rel="stylesheet" href="resources/fontawesome-free-5.13.0-web/css/all.css">
+
+    <!-- Bootstrap & JQuery JS -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"></script>
+
+    <!-- My CSS -->
+    <link rel="stylesheet" href="css/clickables.css">
+</head>
+
+<body>
+    <!-- Clickable logo -->
+    <div id="logo" class="container-fluid ml-0" onclick="location.href='homepage.html';">
+        <img src="resources/logo.png" height="110" style="padding: 15px 0px 15px 0px">
+        <span class="display-4" style="vertical-align: middle;">Sample Stores</span>
+    </div>
+
+    <!-- Navbar -->
+    <nav class='navbar navbar-expand-lg navbar-light shadow-sm' style="background-color: #F8F8F8;">
+        <button class='navbar-toggler' type='button' data-toggle='collapse' data-target='#navbarSupportedContent' aria-controls='navbarSupportedContent' aria-expanded='false' aria-label='Toggle navigation'> <span class='navbar-toggler-icon'></span> </button>
+        <div class='collapse navbar-collapse' id='navbarSupportedContent'>
+            <ul class='navbar-nav mr-auto'>
+                <li class='nav-item active' style="background-color: #E7E7E7;">
+                    <a class='nav-link' href='homepage.html'>Home <span class='sr-only'>(current)</span></a>
+                </li>
+                <li class='nav-item dropdown'>
+                    <a class='nav-link dropdown-toggle' href='#' id='navbarProductDropdown' role='button' data-toggle='dropdown' aria-haspopup='true' aria-expanded='false'> Products </a>
+                    <div class='dropdown-menu' aria-labelledby='navbarProductDropdown'>
+                        <a class='dropdown-item' href='product.html'>Product 1</a>
+                        <a class='dropdown-item' href='#'>Product 2</a>
+                        <a class='dropdown-item' href='#'>Product 3</a>
+                        <a class='dropdown-item' href='#'>Product 4</a>
+                    </div>
+                </li>
+                <li class='nav-item'>
+                    <a class='nav-link' href='contact.html'> Contact </a>
+                </li>
+            </ul>
+            <div class='btn-group my-2 my-lg-0'>
+                <button class='btn my-2 my-sm-0' type='submit'><i class="fas fa-search"></i></button>
+                <input class='form-control mr-sm-2' type='search' placeholder='Search' aria-label='Search'>
+            </div>
+        </div>
+    </nav>
+
+    <!-- The content of the page -->
+
+    <!-- Welcome jumbotron message -->
+    <div class="jumbotron jumbotron-fluid my-3 mx-3 px-4 rounded">
+        <h3>Welcome to the Sample Stores!</h3>
+        <p>We sell sample products! Feel free to look around.</p>
+    </div>
+
+    <!-- Horizontal seperator -->
+    <hr class="mb-3 mx-4">
+
+    <!-- Homepage gallery of products -->
+    <span class="h5 ml-3 mt-0">Browse products:</span>
+    <div class="card-deck mx-1 my-3">
+        <div class='card' onclick="window.location='product.html';">
+            <img src='resources/banana.jpg' class='card-img border-bottom' alt='Product 1' />
+            <div class='card-body'>
+                <h5 class='card-title'>Product 1</h5>
+                <p class='card-text'>0.99 €</p>
+            </div>
+        </div>
+        <div class='card' onclick="window.location='#';">
+            <img src='resources/apple.jpg' class='card-img border-bottom' alt='Product 2' />
+            <div class='card-body'>
+                <h5 class='card-title'>Product 2</h5>
+                <p class='card-text'>1.99 €</p>
+            </div>
+        </div>
+        <div class='card' onclick="window.location='#';">
+            <img src='resources/peach.jpg' class='card-img border-bottom' alt='Product 3' />
+            <div class='card-body'>
+                <h5 class='card-title'>Product 3</h5>
+                <p class='card-text'>0.49 €</p>
+            </div>
+        </div>
+        <div class='card' onclick="window.location='#';">
+            <img src='resources/pear.jpg' class='card-img border-bottom' alt='Product 3' />
+            <div class='card-body'>
+                <h5 class='card-title'>Product 4</h5>
+                <p class='card-text'>3.49 €</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="jumbotron jumbotron-fluid m-0" style="background-color: #F8F8F8;"></div>
+</body>
+
+</html>

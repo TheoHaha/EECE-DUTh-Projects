@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<style>
+    #myProgress {
+        width: 100%;
+        background-color: #ddd;
+    }
+    
+    #myBar {
+        width: 1%;
+        height: 30px;
+        background-color: #4CAF50;
+    }
+</style>
+
+<body>
+
+    <h1>JavaScript Progress Bar</h1>
+
+    <div id="myProgress">
+        <div id="myBar"></div>
+    </div>
+
+    <br>
+    <button onclick="move()">Click Me</button>
+
+    <script>
+        var i = 0;
+
+        function move() {
+            if (i == 0) {
+                i = 1;
+                var elem = document.getElementById("myBar");
+                var width = 1;
+                var col = 122;
+                var sat = 39;
+                var id = setInterval(frame, 1);
+
+                function frame() {
+                    if (width >= 100) {
+                        clearInterval(id);
+                        i = 0;
+                    } else {
+                        width += .1;
+                        elem.style.width = width + "%";
+                        col += 5;
+                        if (sat != 100) {
+                            sat++;
+                        }
+                        //elem.style.backgroundColor = '#' + Math.floor(Math.random() * 16777215).toString(16);
+                        elem.style.backgroundColor = "hsl(" + col + ", " + sat + "%, 49%)";
+                    }
+                }
+            }
+        }
+    </script>
+
+</body>
+
+</html>

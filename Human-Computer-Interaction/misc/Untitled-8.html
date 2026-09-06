@@ -1,0 +1,82 @@
+<html>
+
+<head>
+    <script>
+        var defaultSpeed = 15;
+
+        var increment = 0;
+        var speed = 0;
+        var mode = 1;
+
+        window.onload = function() {
+            canvas = document.getElementById('animationCanvas');
+            canvasContext = canvas.getContext('2d');
+            setInterval(drawEverything, 25);
+        }
+
+        function drawEverything() {
+            bounce();
+            increment += speed;
+
+            canvasContext.fillStyle = 'black';
+            canvasContext.fillRect(0, 0, canvas.width, canvas.height);
+
+            canvasContext.fillStyle = "red";
+            canvasContext.beginPath();
+            canvasContext.arc(200, 200, increment, 0, 2 * Math.PI);
+            canvasContext.fill();
+        }
+
+        function bounce() {
+            if (increment > 200) {
+                speed = -speed;
+            }
+            if (increment < 0) {
+                speed = -speed;
+            }
+        }
+
+        function toggle() {
+            var btn = document.getElementById("btnToggle");
+
+            if (speed > 0) {
+                speed = 0;
+                mode = 1;
+                btn.innerHTML = "Play";
+                return;
+            } else if (speed < 0) {
+                speed = 0;
+                mode = -1;
+                btn.innerHTML = "Play";
+                return;
+            }
+
+            if (speed == 0 && mode > 0) {
+                speed = defaultSpeed;
+                btn.innerHTML = "Pause";
+                return;
+            } else if (speed == 0 & mode < 0) {
+                speed = -defaultSpeed;
+                btn.innerHTML = "Pause";
+                return;
+            }
+        }
+
+        function stop() {
+            increment = 0;
+            speed = 0;
+            mode = 1;
+
+            var btn = document.getElementById("btnToggle");
+            btn.innerHTML = "Play";
+        }
+    </script>
+</head>
+
+<body>
+    <canvas id="animationCanvas" width="400" height="400"></canvas><br>
+    <button id="btnToggle" onclick="toggle()">Play</button>
+    <button id="btnStop" onclick="stop()">Stop</button>
+</body>
+
+</html>
